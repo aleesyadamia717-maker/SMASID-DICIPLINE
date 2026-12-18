@@ -13,3 +13,17 @@ p {
     text-align: center;
 }
 
+    .container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-direction: row;
+}
+
+.card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    width: 150px;
+}
