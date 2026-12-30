@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pengawas | SMASID DISCIPLINE</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="prefect-dashboard">
+<!-- HEADER -->
+<header class="prefect-header">
+    <div class="prefect-brand">
+        <h1>SMASID DISCIPLINE</h1>
+        <p>Sistem Pengurusan Disiplin Murid</p>
+    </div>
+    <div class="prefect-header-actions">
+        <div class="language-switch">
+            <button onclick="changeLanguage('ms')">BM</button>
+            <button onclick="changeLanguage('en')">EN</button>
+        </div>
+        <button class="logout-button" onclick="logoutUser()">
+            Log Keluar
+        </button>
+    </div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="prefect-main">
+    <section class="prefect-welcome">
+        <h2>Selamat Datang, Pengawas!</h2>
+        <p>
+            Sila pilih bahagian yang ingin anda akses.
+        </p>
+    </section>
+    <!-- DASHBOARD CARDS -->
+    <section class="prefect-dashboard-grid">
+        <!-- JADUAL TUGASAN -->
+        <a href="jadual-tugasan.html" class="prefect-card">
+            <div class="prefect-card-icon">📅</div>
+            <h3>Jadual Tugasan</h3>
+            <p>
+                Semak jadual dan lokasi tugasan bulanan anda.
+            </p>
+            <span class="prefect-card-link">
+                Lihat Jadual →
+            </span>
+        </a>
+        <!-- BORANG LAPORAN -->
+        <a href="borang-laporan.html" class="prefect-card">
+            <div class="prefect-card-icon">📝</div>
+            <h3>Borang Laporan</h3>
+            <p>
+                Isi dan hantar laporan kesalahan disiplin murid.
+            </p>
+            <span class="prefect-card-link">
+                Isi Borang →
+            </span>
+        </a>
+        <!-- REKOD LAPORAN -->
+        <a href="rekod-laporan.html" class="prefect-card">
+            <div class="prefect-card-icon">📋</div>
+            <h3>Rekod Laporan</h3>
+            <p>
+                Semak laporan disiplin yang telah dihantar.
+            </p>
+            <span class="prefect-card-link">
+                Lihat Rekod →
+            </span>
+        </a>
+        <!-- TUGASAN SAYA -->
+        <a href="tugasan-saya.html" class="prefect-card">
+            <div class="prefect-card-icon">👤</div>
+            <h3>Tugasan Saya</h3>
+            <p>
+                Semak kehadiran dan status tugasan anda.
+            </p>
+            <span class="prefect-card-link">
+                Lihat Tugasan →
+            </span>
+        </a>
+    </section>
+</main>
+<!-- FOOTER -->
+<footer class="prefect-footer">
+    <p>
+        © 2026 SMASID DISCIPLINE.
+        Sistem Pengurusan Disiplin Murid.
+    </p>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>
