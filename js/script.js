@@ -2,6 +2,8 @@
 // 1. LANGUAGE SYSTEM
 // ==============================
 
+alert("JavaScript SMASID berjaya dimuatkan!");
+
 const translations = {
 
     ms: {
