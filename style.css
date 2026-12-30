@@ -223,3 +223,120 @@ body {
     }
 
 }
+
+
+
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-page {
+    min-height: 100vh;
+}
+
+.back-button {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-container {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.login-card {
+    background-color: var(--white-color);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 25px rgba(20, 37, 61, 0.12);
+    text-align: center;
+}
+
+.login-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.login-card h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.login-card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.login-card > p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b9c9dc;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+.login-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-submit:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+#login-message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+
+    .login-card {
+        padding: 30px 20px;
+    }
+
+    .login-card h1 {
+        font-size: 21px;
+    }
+
+    .back-button {
+        font-size: 12px;
+    }
+
+}
