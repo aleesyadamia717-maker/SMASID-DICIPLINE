@@ -154,3 +154,5 @@ localStorage.removeItem("smasidUser");
 window.location.href = "../index.html";
 
 }
+
+console.log("SMASID JavaScript berjaya dimuatkan!");
