@@ -1,26 +1,122 @@
 <!DOCTYPE html>
 <html lang="ms">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SMASID DISCIPLINE</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>SMASID DISCIPLINE</h1>
+    <!-- HEADER -->
+    <header class="header">
 
-    <p>Platform digital untuk memperkasakan disiplin murid.</p>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo SMASID">
+        </div>
 
-<div class="container">
+        <div class="language-switch">
+            <button onclick="changeLanguage('ms')">BM</button>
+            <button onclick="changeLanguage('en')">EN</button>
+        </div>
 
-    <a class="card" href="Pk-hem.html">PK HEM</a>
+    </header>
 
-    <a class="card" href="Guru.html">GURU</a>
 
-    <a class="card" href="Pengawas.html">PENGAWAS</a>
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
 
-</div>
-    
+        <section class="welcome-section">
+
+            <h1 id="system-title">
+                SMASID DISCIPLINE
+            </h1>
+
+            <h2 id="welcome-title">
+                SELECT YOUR ACCOUNT
+            </h2>
+
+            <p id="system-description">
+                Platform digital untuk memperkasakan disiplin murid
+                serta menjadikan pengurusan disiplin sekolah
+                lebih sistematik, teratur dan efisien.
+            </p>
+
+        </section>
+
+
+        <!-- ACCOUNT SELECTION -->
+        <section class="account-container">
+
+            <!-- PENGAWAS -->
+            <a href="login/pengawas.html"
+               class="account-card">
+
+                <div class="account-icon">
+                    👮
+                </div>
+
+                <h3 id="prefect-title">
+                    PENGAWAS
+                </h3>
+
+                <p id="prefect-description">
+                    Log masuk sebagai pengawas sekolah.
+                </p>
+
+                <span id="prefect-button">
+                    Log Masuk →
+                </span>
+
+            </a>
+
+
+            <!-- GURU / PK HEM -->
+            <a href="login/guru-pkhem.html"
+               class="account-card">
+
+                <div class="account-icon">
+                    👩‍🏫
+                </div>
+
+                <h3 id="teacher-title">
+                    GURU / PK HEM
+                </h3>
+
+                <p id="teacher-description">
+                    Log masuk sebagai guru atau PK HEM.
+                </p>
+
+                <span id="teacher-button">
+                    Log Masuk →
+                </span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SMASID DISCIPLINE
+        </p>
+
+        <p id="footer-description">
+            Sistem Pengurusan Disiplin Murid Digital
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
 </body>
 </html>
