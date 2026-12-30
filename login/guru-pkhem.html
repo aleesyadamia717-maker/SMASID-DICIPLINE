@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Guru / PK HEM | SMASID DISCIPLINE</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="login-page">
+
+    <header class="header">
+
+        <a href="../index.html" class="back-button">
+            ← Kembali ke Halaman Utama
+        </a>
+
+        <div class="language-switch">
+            <button onclick="changeLanguage('ms')">BM</button>
+            <button onclick="changeLanguage('en')">EN</button>
+        </div>
+
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-icon">👩‍🏫</div>
+
+            <h1>SMASID DISCIPLINE</h1>
+
+            <h2>LOG MASUK GURU / PK HEM</h2>
+
+            <p>
+                Sila masukkan ID pengguna atau e-mel
+                dan kata laluan anda.
+            </p>
+
+            <form onsubmit="loginUser(event, 'guru-pkhem')">
+
+                <div class="form-group">
+
+                    <label for="userID">
+                        ID Pengguna / E-mel
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userID"
+                        placeholder="Masukkan ID atau e-mel"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Kata Laluan
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan kata laluan"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="login-submit">
+                    LOG MASUK
+                </button>
+
+                <p id="login-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../js/script.js"></script>
+
+</body>
+</html>
