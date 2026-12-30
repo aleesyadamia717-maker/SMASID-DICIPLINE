@@ -242,7 +242,7 @@ const demoAccounts = {
 // 4. FUNGSI LOGIN
 
 function loginUser(event, loginType) {
-
+alert("Fungsi login berjaya dipanggil!");
     event.preventDefault();
 
     const userID = document.getElementById("userID").value
