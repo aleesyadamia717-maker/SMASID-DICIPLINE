@@ -340,3 +340,223 @@ body {
     }
 
 }
+
+
+/* =========================================
+   DASHBOARD PENGAWAS
+========================================= */
+
+.prefect-dashboard {
+    background-color: var(--background-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.prefect-header {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.prefect-brand h1 {
+    font-size: 25px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.prefect-brand p {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.prefect-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LANGUAGE BUTTON */
+
+.prefect-header .language-switch {
+    display: flex;
+    gap: 5px;
+}
+
+.prefect-header .language-switch button {
+    background-color: white;
+    color: var(--secondary-color);
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.prefect-header .language-switch button:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-button {
+    background-color: #e8a3a3;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background-color: #c96f6f;
+}
+
+/* MAIN CONTENT */
+
+.prefect-main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+    flex: 1;
+}
+
+/* WELCOME SECTION */
+
+.prefect-welcome {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.prefect-welcome h2 {
+    color: var(--secondary-color);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.prefect-welcome p {
+    color: #52647a;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* DASHBOARD GRID */
+
+.prefect-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* DASHBOARD CARD */
+
+.prefect-card {
+    background-color: #ffffff;
+    color: var(--secondary-color);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(20, 37, 61, 0.08);
+    border: 1px solid #e5ebf3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: 0.3s ease;
+}
+
+.prefect-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(20, 37, 61, 0.15);
+    border-color: var(--primary-color);
+}
+
+.prefect-card-icon {
+    width: 65px;
+    height: 65px;
+    background-color: var(--background-color);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.prefect-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.prefect-card p {
+    color: #68788c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.prefect-card-link {
+    color: #426b9c;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+/* FOOTER */
+
+.prefect-footer {
+    background-color: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 600px) {
+
+    .prefect-header {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .prefect-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .prefect-brand h1 {
+        font-size: 21px;
+    }
+
+    .prefect-main {
+        width: 90%;
+        margin: 30px auto;
+    }
+
+    .prefect-welcome h2 {
+        font-size: 24px;
+    }
+
+    .prefect-dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .prefect-card {
+        padding: 25px;
+    }
+
+}
