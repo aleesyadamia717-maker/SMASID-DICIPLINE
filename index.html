@@ -12,35 +12,36 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header class="header">
+    <header class="top-header">
 
         <div class="logo">
-            <img src="images/logo.png" alt="Logo SMASID">
+            <span>SD</span>
+            <h2>SMASID DISCIPLINE</h2>
         </div>
 
-        <div class="language-switch">
-            <button onclick="changeLanguage('ms')">BM</button>
-            <button onclick="changeLanguage('en')">EN</button>
-        </div>
+        <button id="languageButton" class="language-button"
+            onclick="changeLanguage()">
+            English
+        </button>
 
     </header>
 
 
-    <!-- MAIN CONTENT -->
     <main class="main-container">
 
         <section class="welcome-section">
 
-            <h1 id="system-title">
-                SMASID DISCIPLINE
-            </h1>
+            <div class="system-icon">
+                <span>SD</span>
+            </div>
 
-            <h2 id="welcome-title">
-                SELECT YOUR ACCOUNT
-            </h2>
+            <p class="small-heading" id="welcomeText">
+                SELAMAT DATANG KE
+            </p>
 
-            <p id="system-description">
+            <h1>SMASID DISCIPLINE</h1>
+
+            <p class="description" id="descriptionText">
                 Platform digital untuk memperkasakan disiplin murid
                 serta menjadikan pengurusan disiplin sekolah
                 lebih sistematik, teratur dan efisien.
@@ -49,74 +50,81 @@
         </section>
 
 
-        <!-- ACCOUNT SELECTION -->
-        <section class="account-container">
+        <section class="account-section">
 
-            <!-- PENGAWAS -->
-            <a href="login/pengawas.html"
-               class="account-card">
+            <h2 id="accountTitle">Pilih Akaun Anda</h2>
 
-                <div class="account-icon">
-                    👮
-                </div>
-
-                <h3 id="prefect-title">
-                    PENGAWAS
-                </h3>
-
-                <p id="prefect-description">
-                    Log masuk sebagai pengawas sekolah.
-                </p>
-
-                <span id="prefect-button">
-                    Log Masuk →
-                </span>
-
-            </a>
+            <p id="accountDescription">
+                Sila pilih jenis akaun untuk meneruskan.
+            </p>
 
 
-            <!-- GURU / PK HEM -->
-            <a href="login/guru-pkhem.html"
-               class="account-card">
+            <div class="account-container">
 
-                <div class="account-icon">
-                    👩‍🏫
-                </div>
+                <!-- AKAUN PENGAWAS -->
 
-                <h3 id="teacher-title">
-                    GURU / PK HEM
-                </h3>
+                <a href="Pengawas.html" class="account-card">
 
-                <p id="teacher-description">
-                    Log masuk sebagai guru atau PK HEM.
-                </p>
+                    <div class="account-icon">
+                        <span>♙</span>
+                    </div>
 
-                <span id="teacher-button">
-                    Log Masuk →
-                </span>
+                    <h3 id="prefectTitle">PENGAWAS</h3>
 
-            </a>
+                    <p id="prefectDescription">
+                        Akses jadual tugasan dan
+                        penghantaran laporan disiplin.
+                    </p>
+
+                    <span class="access-button" id="prefectButton">
+                        Log Masuk →
+                    </span>
+
+                </a>
+
+
+                <!-- AKAUN GURU / PK HEM -->
+
+                <a href="Guru.html" class="account-card">
+
+                    <div class="account-icon">
+                        <span>♙</span>
+                    </div>
+
+                    <h3 id="teacherTitle">GURU / PK HEM</h3>
+
+                    <p id="teacherDescription">
+                        Akses pengurusan murid,
+                        rekod disiplin dan pengawas.
+                    </p>
+
+                    <span class="access-button" id="teacherButton">
+                        Log Masuk →
+                    </span>
+
+                </a>
+
+            </div>
 
         </section>
 
     </main>
 
 
-    <!-- FOOTER -->
-    <footer class="footer">
+    <footer>
 
         <p>
             © 2026 SMASID DISCIPLINE
         </p>
 
-        <p id="footer-description">
-            Sistem Pengurusan Disiplin Murid Digital
+        <p id="footerText">
+            Sistem Pengurusan Disiplin Digital Sekolah
         </p>
 
     </footer>
 
 
-    <script src="js/script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
