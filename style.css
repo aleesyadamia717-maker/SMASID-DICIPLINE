@@ -1,562 +1,268 @@
-/* =========================
-   1. GENERAL SETTINGS
-========================= */
+/* RESET */
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-:root {
-    --primary-color: #a0bbdf;
-    --secondary-color: #14253d;
-    --background-color: #DDE7f3;
-    --white-color: #ffffff;
-    --border-radius: 15px;
-}
 
 body {
     font-family: Arial, sans-serif;
-    background-color: var(--background-color);
-    color: var(--secondary-color);
+    background-color: #f3f0ff;
+    color: #29213d;
     min-height: 100vh;
 }
 
 
-/* =========================
-   2. HEADER
-========================= */
+/* HEADER */
 
-.header {
+.top-header {
+    width: 100%;
+    padding: 20px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 7%;
-    background-color: var(--white-color);
-    box-shadow: 0 3px 12px rgba(20, 37, 61, 0.08);
+    background-color: white;
+    box-shadow: 0 3px 15px rgba(70, 40, 120, 0.08);
 }
 
-.logo img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-}
 
-.language-switch {
+.logo {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
 }
 
-.language-switch button {
-    background-color: var(--secondary-color);
-    color: var(--white-color);
-    border: none;
+
+.logo span {
+    background-color: #7041c5;
+    color: white;
+    padding: 10px;
     border-radius: 10px;
+    font-weight: bold;
+}
+
+
+.logo h2 {
+    color: #6035ad;
+    font-size: 18px;
+}
+
+
+.language-button {
+    background-color: #7041c5;
+    color: white;
+    border: none;
     padding: 10px 18px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.language-switch button:hover {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-    transform: translateY(-3px);
+    font-weight: bold;
 }
 
 
-/* =========================
-   3. MAIN CONTAINER
-========================= */
+.language-button:hover {
+    background-color: #512b99;
+}
+
+
+/* MAIN CONTAINER */
 
 .main-container {
-    width: 90%;
+    width: 100%;
     max-width: 1100px;
     margin: auto;
-    padding: 70px 0;
+    padding: 55px 20px;
 }
 
 
-/* =========================
-   4. WELCOME SECTION
-========================= */
+/* WELCOME SECTION */
 
 .welcome-section {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 55px;
 }
+
+
+.system-icon {
+    width: 85px;
+    height: 85px;
+    background-color: #7041c5;
+    color: white;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    font-size: 28px;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(112, 65, 197, 0.25);
+}
+
+
+.small-heading {
+    color: #8062b5;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
 
 .welcome-section h1 {
+    color: #6035ad;
     font-size: 38px;
-    font-weight: bold;
-    margin-bottom: 15px;
-    letter-spacing: 2px;
-}
-
-.welcome-section h2 {
-    font-size: 20px;
     margin-bottom: 18px;
-    color: #405a7a;
 }
 
-.welcome-section p {
+
+.description {
     max-width: 650px;
     margin: auto;
+    color: #6e6879;
     line-height: 1.8;
     font-size: 16px;
 }
 
 
-/* =========================
-   5. ACCOUNT CARDS
-========================= */
+/* ACCOUNT SECTION */
+
+.account-section {
+    text-align: center;
+}
+
+
+.account-section h2 {
+    font-size: 26px;
+    color: #38245d;
+    margin-bottom: 10px;
+}
+
+
+.account-section > p {
+    color: #777080;
+    margin-bottom: 30px;
+}
+
 
 .account-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    gap: 25px;
+    max-width: 750px;
+    margin: auto;
 }
+
 
 .account-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-
-    background-color: var(--white-color);
-    color: var(--secondary-color);
-
+    background-color: white;
     padding: 35px 25px;
-    border-radius: var(--border-radius);
-
+    border-radius: 20px;
     text-decoration: none;
-
-    box-shadow: 0 5px 20px rgba(20, 37, 61, 0.10);
-
-    transition: all 0.3s ease;
+    color: inherit;
+    box-shadow: 0 5px 20px rgba(65, 40, 100, 0.08);
+    border: 2px solid transparent;
+    transition: 0.3s;
 }
+
 
 .account-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(20, 37, 61, 0.18);
-    background-color: var(--primary-color);
+    transform: translateY(-7px);
+    border-color: #9b79df;
+    box-shadow: 0 12px 25px rgba(112, 65, 197, 0.15);
 }
+
 
 .account-icon {
-    font-size: 50px;
-    margin-bottom: 20px;
+    width: 65px;
+    height: 65px;
+    margin: auto auto 20px;
+    background-color: #eee7ff;
+    color: #7041c5;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
 }
+
 
 .account-card h3 {
-    font-size: 22px;
+    color: #6035ad;
     margin-bottom: 15px;
+    font-size: 19px;
 }
+
 
 .account-card p {
-    line-height: 1.6;
-    margin-bottom: 25px;
+    color: #777080;
+    line-height: 1.7;
+    min-height: 55px;
+    margin-bottom: 22px;
 }
 
-.account-card span {
-    background-color: var(--secondary-color);
-    color: var(--white-color);
 
+.access-button {
+    display: inline-block;
+    background-color: #7041c5;
+    color: white;
     padding: 12px 25px;
     border-radius: 10px;
-
     font-weight: bold;
 }
 
 
-/* =========================
-   6. FOOTER
-========================= */
-
-.footer {
-    text-align: center;
-    padding: 25px;
-    background-color: var(--secondary-color);
-    color: var(--white-color);
-    line-height: 1.8;
-    font-size: 13px;
+.account-card:hover .access-button {
+    background-color: #512b99;
 }
 
 
-/* =========================
-   7. RESPONSIVE DESIGN
-========================= */
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #81798e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 600px) {
 
-    .header {
-        padding: 15px 5%;
+    .top-header {
+        padding: 15px;
     }
 
-    .logo img {
-        width: 50px;
-        height: 50px;
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    .language-button {
+        padding: 9px 12px;
+        font-size: 12px;
     }
 
     .main-container {
-        padding: 45px 0;
+        padding: 40px 18px;
     }
 
     .welcome-section h1 {
         font-size: 27px;
     }
 
-    .welcome-section h2 {
-        font-size: 17px;
-    }
-
-    .welcome-section p {
+    .description {
         font-size: 14px;
     }
 
     .account-container {
         grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .account-card {
-        padding: 30px 20px;
-    }
-
-}
-
-
-
-
-/* =========================
-   LOGIN PAGE
-========================= */
-
-.login-page {
-    min-height: 100vh;
-}
-
-.back-button {
-    color: var(--secondary-color);
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.login-container {
-    min-height: 80vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 20px;
-}
-
-.login-card {
-    background-color: var(--white-color);
-    width: 100%;
-    max-width: 450px;
-    padding: 40px;
-    border-radius: var(--border-radius);
-    box-shadow: 0 5px 25px rgba(20, 37, 61, 0.12);
-    text-align: center;
-}
-
-.login-icon {
-    font-size: 55px;
-    margin-bottom: 20px;
-}
-
-.login-card h1 {
-    font-size: 24px;
-    margin-bottom: 12px;
-}
-
-.login-card h2 {
-    font-size: 18px;
-    margin-bottom: 15px;
-}
-
-.login-card > p {
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-.form-group {
-    text-align: left;
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #b9c9dc;
-    border-radius: 10px;
-    font-size: 15px;
-}
-
-.form-group input:focus {
-    outline: 2px solid var(--primary-color);
-}
-
-.login-submit {
-    width: 100%;
-    padding: 14px;
-    background-color: var(--secondary-color);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.login-submit:hover {
-    background-color: var(--primary-color);
-    color: var(--secondary-color);
-}
-
-#login-message {
-    margin-top: 15px;
-    font-size: 14px;
-}
-
-@media (max-width: 600px) {
-
-    .login-card {
-        padding: 30px 20px;
-    }
-
-    .login-card h1 {
-        font-size: 21px;
-    }
-
-    .back-button {
-        font-size: 12px;
-    }
-
-}
-
-
-/* =========================================
-   DASHBOARD PENGAWAS
-========================================= */
-
-.prefect-dashboard {
-    background-color: var(--background-color);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* HEADER */
-
-.prefect-header {
-    background-color: var(--secondary-color);
-    color: white;
-    padding: 22px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.prefect-brand h1 {
-    font-size: 25px;
-    margin-bottom: 5px;
-    letter-spacing: 1px;
-}
-
-.prefect-brand p {
-    font-size: 13px;
-    opacity: 0.8;
-}
-
-.prefect-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-/* LANGUAGE BUTTON */
-
-.prefect-header .language-switch {
-    display: flex;
-    gap: 5px;
-}
-
-.prefect-header .language-switch button {
-    background-color: white;
-    color: var(--secondary-color);
-    border: none;
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.prefect-header .language-switch button:hover {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-/* LOGOUT BUTTON */
-
-.logout-button {
-    background-color: #e8a3a3;
-    color: #ffffff;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.logout-button:hover {
-    background-color: #c96f6f;
-}
-
-/* MAIN CONTENT */
-
-.prefect-main {
-    width: 90%;
-    max-width: 1100px;
-    margin: 45px auto;
-    flex: 1;
-}
-
-/* WELCOME SECTION */
-
-.prefect-welcome {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.prefect-welcome h2 {
-    color: var(--secondary-color);
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.prefect-welcome p {
-    color: #52647a;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-/* DASHBOARD GRID */
-
-.prefect-dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-/* DASHBOARD CARD */
-
-.prefect-card {
-    background-color: #ffffff;
-    color: var(--secondary-color);
-    padding: 30px;
-    border-radius: var(--border-radius);
-    text-decoration: none;
-    box-shadow: 0 5px 18px rgba(20, 37, 61, 0.08);
-    border: 1px solid #e5ebf3;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    transition: 0.3s ease;
-}
-
-.prefect-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(20, 37, 61, 0.15);
-    border-color: var(--primary-color);
-}
-
-.prefect-card-icon {
-    width: 65px;
-    height: 65px;
-    background-color: var(--background-color);
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.prefect-card h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-
-.prefect-card p {
-    color: #68788c;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.prefect-card-link {
-    color: #426b9c;
-    font-weight: bold;
-    font-size: 14px;
-    margin-top: auto;
-}
-
-/* FOOTER */
-
-.prefect-footer {
-    background-color: var(--secondary-color);
-    color: white;
-    text-align: center;
-    padding: 18px;
-    font-size: 13px;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media screen and (max-width: 600px) {
-
-    .prefect-header {
-        padding: 20px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .prefect-header-actions {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .prefect-brand h1 {
-        font-size: 21px;
-    }
-
-    .prefect-main {
-        width: 90%;
-        margin: 30px auto;
-    }
-
-    .prefect-welcome h2 {
-        font-size: 24px;
-    }
-
-    .prefect-dashboard-grid {
-        grid-template-columns: 1fr;
         gap: 18px;
     }
 
-    .prefect-card {
-        padding: 25px;
+    .account-card {
+        padding: 28px 20px;
     }
 
 }
