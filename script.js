@@ -1,79 +1,62 @@
-let currentLanguage = localStorage.getItem("sm_lang") || "ms";
-
-
-const translations = {
-
-    ms: {
-        button: "English",
-        welcome: "SELAMAT DATANG KE",
-        description: "Platform digital untuk memperkasakan disiplin murid serta menjadikan pengurusan disiplin sekolah lebih sistematik, teratur dan efisien.",
-        accountTitle: "Pilih Akaun Anda",
-        accountDescription: "Sila pilih jenis akaun untuk meneruskan.",
-        prefectTitle: "PENGAWAS",
-        prefectDescription: "Akses jadual tugasan dan penghantaran laporan disiplin.",
-        teacherTitle: "GURU / PK HEM",
-        teacherDescription: "Akses pengurusan murid, rekod disiplin dan pengawas.",
-        login: "Log Masuk →",
-        footer: "Sistem Pengurusan Disiplin Digital Sekolah"
-    },
-
-    en: {
-        button: "Bahasa Melayu",
-        welcome: "WELCOME TO",
-        description: "A digital platform to empower student discipline and make school discipline management more systematic, organised and efficient.",
-        accountTitle: "Select Your Account",
-        accountDescription: "Please select your account type to continue.",
-        prefectTitle: "PREFECT",
-        prefectDescription: "Access duty schedules and submit discipline reports.",
-        teacherTitle: "TEACHER / PK HEM",
-        teacherDescription: "Access student management, discipline records and prefect management.",
-        login: "Log In →",
-        footer: "School Digital Discipline Management System"
-    }
-
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const KEY="sm_disiplin_data_v1", LANG="sm_lang", SESSION="sm_session";
+let lang=localStorage.getItem(LANG)||"ms", view="home", section="dashboard";
+const words={
+ms:{switch:"English",welcome:"SELAMAT DATANG KE",tag:"Platform digital untuk memperkasakan disiplin murid serta menjadikan pengurusan disiplin sekolah lebih sistematik, teratur dan efisien.",choose:"Pilih Akaun Anda",hint:"Sila pilih jenis akaun untuk meneruskan.",prefect:"PENGAWAS","staff":"GURU / PK HEM",prefectInfo:"Lihat jadual tugasan dan hantar laporan disiplin.",staffInfo:"Urus murid, rekod disiplin, pengawas dan jadual tugasan.",login:"Log Masuk",back:"Halaman Utama",id:"ID Pengguna",pass:"Kata Laluan",loginP:"Log Masuk Pengawas",loginS:"Log Masuk Guru / PK HEM",loginHint:"Masukkan maklumat akaun demo.",error:"ID pengguna atau kata laluan tidak tepat.",dashboard:"Dashboard",students:"Pengurusan Murid",records:"Rekod Disiplin",prefects:"Pengurusan Pengawas",schedule:"Jadual Tugasan",settings:"Tetapan",mySchedule:"Jadual Tugasan",report:"Borang Laporan",myReports:"Rekod Laporan",duties:"Tugasan Saya",logout:"Log Keluar",hello:"Selamat datang",totalStudents:"Jumlah Murid",totalRecords:"Jumlah Rekod",repeat:"Kes Berulang",totalPrefects:"Jumlah Pengawas",latest:"Rekod Disiplin Terkini",student:"Nama Murid",form:"Tingkatan",klass:"Kelas",offence:"Jenis Kesalahan",location:"Lokasi",date:"Tarikh",time:"Masa",reporter:"Nama Pengawas Pelapor",description:"Keterangan Tambahan",submit:"Hantar Laporan",save:"Simpan",name:"Nama",ic:"No. IC (Demo)",action:"Tindakan",view:"Lihat",chooseStudent:"Pilih murid",noRecords:"Tiada rekod.",present:"Hadir",absent:"Tidak Hadir",reason:"Sebab tidak hadir",status:"Status",task:"Jenis tugasan",prefectName:"Nama Pengawas",dutyDate:"Tarikh Bertugas",dutyLocation:"Lokasi Bertugas",createSchedule:"Cipta Jadual Tugasan",addStudent:"Tambah Murid Demo",addPrefect:"Tambah Pengawas Demo",studentList:"Senarai Murid",profile:"Profil Murid",repeatOffences:"Kesalahan Berulang",language:"Bahasa Paparan",reset:"Set Semula Data Demo",confirm:"Set semula semua data demo?",demo:"Akaun demo",saved:"Berjaya disimpan.",footer:"Sistem Pengurusan Disiplin Digital Sekolah"},
+en:{switch:"Bahasa Melayu",welcome:"WELCOME TO",tag:"A digital platform to empower student discipline and make school discipline management more systematic, organised and efficient.",choose:"Select Your Account",hint:"Please select an account type to continue.",prefect:"PREFECT",staff:"TEACHER / PK HEM",prefectInfo:"View duty schedules and submit discipline reports.",staffInfo:"Manage students, discipline records, prefects and duty schedules.",login:"Log In",back:"Home",id:"User ID",pass:"Password",loginP:"Prefect Login",loginS:"Teacher / PK HEM Login",loginHint:"Enter your demo account details.",error:"Incorrect user ID or password.",dashboard:"Dashboard",students:"Student Management",records:"Discipline Records",prefects:"Prefect Management",schedule:"Duty Schedule",settings:"Settings",mySchedule:"Duty Schedule",report:"Report Form",myReports:"Report Records",duties:"My Duties",logout:"Log Out",hello:"Welcome",totalStudents:"Total Students",totalRecords:"Total Records",repeat:"Repeated Cases",totalPrefects:"Total Prefects",latest:"Latest Discipline Records",student:"Student Name",form:"Form",klass:"Class",offence:"Offence Type",location:"Location",date:"Date",time:"Time",reporter:"Reporting Prefect",description:"Additional Description",submit:"Submit Report",save:"Save",name:"Name",ic:"ID No. (Demo)",action:"Action",view:"View",chooseStudent:"Select student",noRecords:"No records.",present:"Present",absent:"Absent",reason:"Reason for absence",status:"Status",task:"Task",prefectName:"Prefect Name",dutyDate:"Duty Date",dutyLocation:"Duty Location",createSchedule:"Create Duty Schedule",addStudent:"Add Demo Student",addPrefect:"Add Demo Prefect",studentList:"Student List",profile:"Student Profile",repeatOffences:"Repeated Offences",language:"Display Language",reset:"Reset Demo Data",confirm:"Reset all demo data?",demo:"Demo accounts",saved:"Saved successfully.",footer:"School Digital Discipline Management System"}
 };
-
-
-function displayLanguage() {
-
-    const language = translations[currentLanguage];
-
-    document.getElementById("languageButton").textContent = language.button;
-
-    document.getElementById("welcomeText").textContent = language.welcome;
-
-    document.getElementById("descriptionText").textContent = language.description;
-
-    document.getElementById("accountTitle").textContent = language.accountTitle;
-
-    document.getElementById("accountDescription").textContent = language.accountDescription;
-
-    document.getElementById("prefectTitle").textContent = language.prefectTitle;
-
-    document.getElementById("prefectDescription").textContent = language.prefectDescription;
-
-    document.getElementById("teacherTitle").textContent = language.teacherTitle;
-
-    document.getElementById("teacherDescription").textContent = language.teacherDescription;
-
-    document.getElementById("prefectButton").textContent = language.login;
-
-    document.getElementById("teacherButton").textContent = language.login;
-
-    document.getElementById("footerText").textContent = language.footer;
-
-}
-
-
-function changeLanguage() {
-
-    currentLanguage = currentLanguage === "ms" ? "en" : "ms";
-
-    localStorage.setItem("sm_lang", currentLanguage);
-
-    displayLanguage();
-
-}
-
-
-displayLanguage();
+const t=k=>words[lang][k]||k, esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+function seed(){return {students:[{id:"s1",name:"Aiman Hakimi",ic:"DEMO-001",form:"4",klass:"4A"},{id:"s2",name:"Nur Aisyah",ic:"DEMO-002",form:"4",klass:"4B"},{id:"s3",name:"Daniel Amir",ic:"DEMO-003",form:"3",klass:"3A"}],prefects:[{id:"pengawas",name:"Pengawas Demo"},{id:"p2",name:"Haziq Demo"}],records:[{id:"r1",studentId:"s1",student:"Aiman Hakimi",offence:"Lewat hadir",location:"Pintu pagar",date:today(),time:"07:35",reporter:"Pengawas Demo",description:"Rekod contoh"},{id:"r2",studentId:"s1",student:"Aiman Hakimi",offence:"Membawa telefon",location:"Blok A",date:today(),time:"09:00",reporter:"Haziq Demo",description:"Rekod contoh"}],schedules:[{id:"d1",prefectId:"pengawas",prefectName:"Pengawas Demo",date:today(),location:"Blok A",task:"Pemantauan kawasan",status:"Belum disahkan",reason:""}]};}
+function data(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&d.students&&d.records&&d.prefects&&d.schedules)return d;}catch(e){}let d=seed();saveData(d);return d;}
+function saveData(d){localStorage.setItem(KEY,JSON.stringify(d));}
+function session(){try{return JSON.parse(sessionStorage.getItem(SESSION));}catch(e){return null;}}
+function setSession(s){sessionStorage.setItem(SESSION,JSON.stringify(s));}
+function header(){return `<header class="top"><div class="brand">â£ SMASID DISCIPLINE</div><button class="btn soft" data-a="lang">${t("switch")}</button></header>`;}
+function footer(){return `<footer class="footer">Â© 2027 SMASID DISCIPLINE Â· ${t("footer")} Â· Prototaip demonstrasi</footer>`;}
+function home(){view="home";$("#app").innerHTML=header()+`<main class="wrap"><section class="hero"><div class="mark">SD</div><p class="eyebrow">${t("welcome")}</p><h1>SMASID DISCIPLINE</h1><p class="muted">${t("tag")}</p></section><div style="text-align:center"><h2>${t("choose")}</h2><p class="muted">${t("hint")}</p></div><section class="grid cards"><a class="card" href="#prefect-login" data-a="login-p"><div class="mark">â</div><h3>${t("prefect")}</h3><p>${t("prefectInfo")}</p><span class="btn primary">${t("login")} â</span></a><a class="card" href="#staff-login" data-a="login-s"><div class="mark">â¤</div><h3>${t("staff")}</h3><p>${t("staffInfo")}</p><span class="btn primary">${t("login")} â</span></a></section></main>`+footer();}
+function login(kind){view=kind==="p"?"login-p":"login-s";$("#app").innerHTML=header()+`<main class="panel auth"><p class="eyebrow">SMASID DISCIPLINE</p><h2>${kind==="p"?t("loginP"):t("loginS")}</h2><p class="muted">${t("loginHint")}</p><form id="login"><input type="hidden" name="kind" value="${kind}"><div class="field"><label>${t("id")}</label><input name="uid" required autocomplete="username"></div><div class="field"><label>${t("pass")}</label><input name="pw" type="password" required autocomplete="current-password"></div><button class="btn primary full">${t("login")}</button><p class="error" id="err"></p></form><div class="note"><b>${t("demo")}:</b><br>Pengawas: pengawas / 12345<br>Guru: guru / 67890<br>PK HEM: pkhem / 34567</div><button class="btn soft" data-a="home">${t("back")}</button></main>`+footer();}
+function table(rows,heads){if(!rows.length)return `<p class="empty">${t("noRecords")}</p>`;return `<div class="tablewrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;}
+function feature(a,title,desc,sym){return `<button class="feature" data-a="${a}"><span>${sym}</span><b>${title}</b><span>${desc}</span></button>`;}
+function schedules(items){return items.length?`<div class="list">${items.map(x=>`<div class="item"><div><b>${esc(x.date)} Â· ${esc(x.location)}</b><small>${esc(x.task)} Â· ${esc(x.status)}</small></div></div>`).join("")}</div>`:`<p class="empty">${t("noRecords")}</p>`;}
+function prefect(sec="dashboard"){let u=session();if(!u||u.role!=="prefect")return home();view="prefect";section=sec;let d=data(),mine=d.schedules.filter(x=>x.prefectId===u.id),my=d.records.filter(x=>x.reporter===u.name),body="";
+if(sec==="dashboard")body=`<div class="grid features">${feature("p-schedule",t("mySchedule"),t("mySchedule"),"â¦")}${feature("p-report",t("report"),t("report"),"ï¼")}${feature("p-reports",t("myReports"),t("myReports"),"â¤")}${feature("p-duties",t("duties"),t("duties"),"â")}</div><section class="panel"><h3>${t("mySchedule")}</h3>${schedules(mine)}</section>`;
+if(sec==="schedule")body=`<section class="panel"><h3>${t("mySchedule")}</h3>${schedules(mine)}</section>`;
+if(sec==="report")body=`<section class="panel"><h3>${t("report")}</h3><form id="reportForm"><div class="field"><label>${t("reporter")}</label><input value="${esc(u.name)}" readonly></div><div class="field"><label>${t("student")}</label><select name="studentId" required><option value="">${t("chooseStudent")}</option>${d.students.map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.klass)})</option>`).join("")}</select></div><div class="field"><label>${t("offence")}</label><select name="offence" required>${["Lewat hadir","Kesalahan pakaian / uniform","Membawa telefon","Tidak mematuhi arahan","Kesalahan asrama","Lain-lain"].map(x=>`<option>${x}</option>`).join("")}</select></div><div class="field"><label>${t("location")}</label><input name="location" required></div><div class="grid"><div class="field"><label>${t("date")}</label><input type="date" name="date" value="${today()}" required></div><div class="field"><label>${t("time")}</label><input type="time" name="time" required></div></div><div class="field"><label>${t("description")}</label><textarea name="description"></textarea></div><button class="btn primary">${t("submit")}</button></form></section>`;
+if(sec==="reports")body=`<section class="panel"><h3>${t("myReports")}</h3>${table(my.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(r.offence)}</td><td>${esc(r.location)}</td></tr>`),[t("date"),t("student"),t("offence"),t("location")])}</section>`;
+if(sec==="duties")body=`<section class="panel"><h3>${t("duties")}</h3>${mine.map(x=>`<div class="item"><div><b>${esc(x.date)} Â· ${esc(x.location)}</b><small>${esc(x.task)} Â· ${esc(x.status)}</small></div><div class="actions"><button class="btn primary" data-a="present" data-id="${x.id}">${t("present")}</button><button class="btn soft" data-a="absent" data-id="${x.id}">${t("absent")}</button></div></div>`).join("")||`<p class="empty">${t("noRecords")}</p>`}</section>`;
+$("#app").innerHTML=header()+`<main class="wrap content"><div class="head"><div><p class="eyebrow">SMASID DISCIPLINE</p><h1>${sec==="dashboard"?"Dashboard Pengawas":t(({schedule:"mySchedule",report:"report",reports:"myReports",duties:"duties"})[sec])}</h1><p class="muted">${t("hello")}, ${esc(u.name)}</p></div><div><span class="pill">${t("prefect")}</span> <button class="btn soft" data-a="logout">${t("logout")}</button></div></div>${sec!=="dashboard"?`<button class="btn soft" data-a="p-dashboard">â ${t("dashboard")}</button>`:""}${body}</main>`+footer();}
+function staff(sec="dashboard",studentId=null){let u=session();if(!u||!["teacher","pkhem"].includes(u.role))return home();view="staff";section=sec;let d=data(),repeat=new Set(d.records.filter(r=>d.records.filter(x=>x.studentId===r.studentId).length>1).map(r=>r.studentId)).size,body="";
+if(sec==="dashboard")body=`<div class="stats">${[[t("totalStudents"),d.students.length],[t("totalRecords"),d.records.length],[t("repeat"),repeat],[t("totalPrefects"),d.prefects.length]].map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("")}</div><section class="panel"><h3>${t("latest")}</h3>${table(d.records.slice().reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(r.offence)}</td><td>${esc(r.location)}</td><td>${esc(r.reporter)}</td></tr>`),[t("date"),t("student"),t("offence"),t("location"),t("reporter")])}</section>`;
+if(sec==="students"&&!studentId)body=`<section class="panel"><div class="head"><h3>${t("studentList")}</h3><button class="btn primary" data-a="add-student-show">${t("addStudent")}</button></div><form id="studentForm" class="hidden"><div class="field"><label>${t("name")}</label><input name="name" required></div><div class="field"><label>${t("ic")}</label><input name="ic" placeholder="DEMO-004" required></div><div class="grid"><div class="field"><label>${t("form")}</label><input name="form" required></div><div class="field"><label>${t("klass")}</label><input name="klass" required></div></div><button class="btn primary">${t("save")}</button></form>${table(d.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.ic)}</td><td>${esc(s.klass)}</td><td>${esc(s.form)}</td><td><button class="btn soft" data-a="profile" data-id="${s.id}">${t("view")}</button></td></tr>`),[t("name"),t("ic"),t("klass"),t("form"),t("action")])}</section>`;
+if(sec==="students"&&studentId){let s=d.students.find(x=>x.id===studentId),hist=d.records.filter(x=>x.studentId===studentId),cnt={};hist.forEach(x=>cnt[x.offence]=(cnt[x.offence]||0)+1);body=`<section class="panel"><button class="btn soft" data-a="staff-section" data-sec="students">â ${t("studentList")}</button><h2>${t("profile")}: ${esc(s?.name||"")}</h2><p>${t("ic")}: ${esc(s?.ic||"")} Â· ${t("klass")}: ${esc(s?.klass||"")} Â· ${t("form")}: ${esc(s?.form||"")}</p><h3>${t("repeatOffences")}</h3>${Object.entries(cnt).filter(x=>x[1]>1).map(x=>`<p>${esc(x[0])}: ${x[1]} kali</p>`).join("")||`<p class="muted">Tiada kesalahan berulang.</p>`}${table(hist.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.offence)}</td><td>${esc(r.location)}</td><td>${esc(r.reporter)}</td></tr>`),[t("date"),t("offence"),t("location"),t("reporter")])}</section>`;}
+if(sec==="records")body=`<section class="panel"><h3>${t("records")}</h3>${table(d.records.slice().reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(r.offence)}</td><td>${esc(r.location)}</td><td>${esc(r.reporter)}</td></tr>`),[t("date"),t("student"),t("offence"),t("location"),t("reporter")])}</section>`;
+if(sec==="prefects")body=`<section class="panel"><div class="head"><h3>${t("prefects")}</h3><button class="btn primary" data-a="add-prefect-show">${t("addPrefect")}</button></div><form id="prefectForm" class="hidden"><div class="field"><label>${t("name")}</label><input name="name" required></div><div class="field"><label>${t("id")}</label><input name="id" required></div><button class="btn primary">${t("save")}</button></form>${table(d.prefects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.id)}</td></tr>`),[t("name"),t("id")])}</section>`;
+if(sec==="schedule")body=`<section class="panel"><h3>${t("createSchedule")}</h3><form id="scheduleForm"><div class="field"><label>${t("prefectName")}</label><select name="prefectId" required>${d.prefects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div><div class="field"><label>${t("dutyDate")}</label><input type="date" name="date" value="${today()}" required></div><div class="field"><label>${t("dutyLocation")}</label><input name="location" required></div><div class="field"><label>${t("task")}</label><input name="task" required></div><button class="btn primary">${t("save")}</button></form></section><section class="panel"><h3>${t("schedule")}</h3>${table(d.schedules.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.prefectName)}</td><td>${esc(x.location)}</td><td>${esc(x.task)}</td><td>${esc(x.status)}</td></tr>`),[t("date"),t("prefectName"),t("location"),t("task"),t("status")])}</section>`;
+if(sec==="settings")body=`<section class="panel"><h3>${t("settings")}</h3><p class="muted">Prototaip ini menyimpan data pada pelayar/peranti yang sama sahaja.</p><button class="btn soft" data-a="lang">${t("switch")}</button> <button class="btn danger" data-a="reset">${t("reset")}</button></section>`;
+const nav=[["dashboard","dashboard"],["students","students"],["records","records"],["prefects","prefects"],["schedule","schedule"],["settings","settings"]];
+$("#app").innerHTML=header()+`<div class="layout"><aside class="side">${nav.map(([k,v])=>`<button class="nav ${sec===k?"active":""}" data-a="staff-section" data-sec="${k}">${t(v)}</button>`).join("")}</aside><main class="content"><div class="head"><div><p class="eyebrow">SMASID DISCIPLINE</p><h1>${t(sec)}</h1><p class="muted">${t("hello")}, ${esc(u.name)}</p></div><div><span class="pill">${u.role==="pkhem"?"PK HEM":"GURU"}</span> <button class="btn soft" data-a="logout">${t("logout")}</button></div></div>${body}</main></div>`+footer();}
+function refresh(){let u=session();if(view==="home")home();else if(view==="login-p")login("p");else if(view==="login-s")login("s");else if(u?.role==="prefect")prefect(section);else if(u)staff(section);else home();}
+$("#app").addEventListener("click",e=>{let b=e.target.closest("[data-a]");if(!b)return;let a=b.dataset.a;
+if(a==="home"){sessionStorage.removeItem(SESSION);home();}
+if(a==="lang"){lang=lang==="ms"?"en":"ms";localStorage.setItem(LANG,lang);refresh();}
+if(a==="login-p")login("p");if(a==="login-s")login("s");
+if(a==="logout"){sessionStorage.removeItem(SESSION);home();}
+if(a==="p-dashboard")prefect("dashboard");if(a==="p-schedule")prefect("schedule");if(a==="p-report")prefect("report");if(a==="p-reports")prefect("reports");if(a==="p-duties")prefect("duties");
+if(a==="staff-section")staff(b.dataset.sec);if(a==="profile")staff("students",b.dataset.id);
+if(a==="add-student-show")$("#studentForm").classList.toggle("hidden");if(a==="add-prefect-show")$("#prefectForm").classList.toggle("hidden");
+if(a==="present"||a==="absent"){let d=data(),x=d.schedules.find(x=>x.id===b.dataset.id);if(x){x.status=a==="present"?"Hadir":"Tidak Hadir";if(a==="absent"){let r=prompt(t("reason"));if(!r)return;x.reason=r;}saveData(d);prefect("duties");}}
+if(a==="reset"&&confirm(t("confirm"))){localStorage.removeItem(KEY);staff("dashboard");}
+});
+$("#app").addEventListener("submit",e=>{e.preventDefault();let f=e.target,d=data(),v=Object.fromEntries(new FormData(f).entries());
+if(f.id==="login"){let acc={pengawas:["12345","prefect","Pengawas Demo"],guru:["67890","teacher","Guru Demo"],pkhem:["34567","pkhem","PK HEM Demo"]}[v.uid.toLowerCase()];let kind=v.kind;if(!acc||acc[0]!==v.pw||(kind==="p"&&acc[1]!=="prefect")||(kind==="s"&&!["teacher","pkhem"].includes(acc[1]))){$("#err").textContent=t("error");return;}sessionStorage.setItem(SESSION,JSON.stringify({id:v.uid.toLowerCase(),role:acc[1],name:acc[2]}));acc[1]==="prefect"?prefect():staff();}
+if(f.id==="reportForm"){let s=d.students.find(x=>x.id===v.studentId);if(!s)return;d.records.push({id:"r"+Date.now(),studentId:s.id,student:s.name,form:s.form,klass:s.klass,offence:v.offence,location:v.location,date:v.date,time:v.time,reporter:session().name,description:v.description});saveData(d);prefect("reports");alert("Laporan berjaya disimpan.");}
+if(f.id==="scheduleForm"){let p=d.prefects.find(x=>x.id===v.prefectId);d.schedules.push({id:"d"+Date.now(),prefectId:p.id,prefectName:p.name,date:v.date,location:v.location,task:v.task,status:"Belum disahkan",reason:""});saveData(d);staff("schedule");}
+if(f.id==="studentForm"){d.students.push({id:"s"+Date.now(),name:v.name,ic:v.ic,form:v.form,klass:v.klass});saveData(d);staff("students");}
+if(f.id==="prefectForm"){if(d.prefects.some(x=>x.id===v.id)){alert("ID sudah digunakan.");return;}d.prefects.push({id:v.id,name:v.name});saveData(d);staff("prefects");}
+});
+function init(){let s=session();if(s?.role==="prefect")prefect();else if(s)staff();else home();}
+init();
+})();
