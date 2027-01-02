@@ -217,7 +217,7 @@
     return `
       <header class="topbar">
         <a class="brand" href="#" data-action="home" aria-label="SMASID DISCIPLINE">
-          <span class="brand-mark">SD</span>
+          <img class="brand-logo" src="logo-smasid.jpeg.jpg" alt="Logo SMASID">
           <span class="brand-name">SMASID DISCIPLINE</span>
         </a>
         <div class="top-actions">
@@ -241,7 +241,7 @@
     page(`
       <main class="page-shell">
         <section class="hero">
-          <div class="hero-mark">SD</div>
+          <img class="hero-logo" src="logo-smasid.jpeg.jpg" alt="Logo SMASID">
           <div class="eyebrow">${tr("welcome")}</div>
           <h1>SMASID DISCIPLINE</h1>
           <p>${tr("tagline")}</p>
@@ -274,7 +274,7 @@
       <main class="page-shell">
         <section class="auth-wrap">
           <div class="auth-card">
-            <div class="hero-mark">SD</div>
+            <img class="hero-logo" src="logo-smasid.jpeg.jpg" alt="Logo SMASID">
             <div class="eyebrow">SMASID DISCIPLINE</div>
             <h1>${heading}</h1>
             <p class="muted">${tr("loginHint")}</p>
