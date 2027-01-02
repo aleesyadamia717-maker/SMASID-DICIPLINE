@@ -1,130 +1,20 @@
 <!DOCTYPE html>
 <html lang="ms">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SMASID DISCIPLINE</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14253d">
+  <meta name="description" content="SMASID DISCIPLINE - Sistem Pengurusan Disiplin Sekolah">
+  <title>SMASID DISCIPLINE</title>
+  <link rel="stylesheet" href="style.css?v=20270102">
+  <script src="script.js?v=20270102" defer></script>
 </head>
-
 <body>
-
-    <header class="top-header">
-
-        <div class="logo">
-            <span>SD</span>
-            <h2>SMASID DISCIPLINE</h2>
-        </div>
-
-        <button id="languageButton" class="language-button"
-            onclick="changeLanguage()">
-            English
-        </button>
-
-    </header>
-
-
-    <main class="main-container">
-
-        <section class="welcome-section">
-
-            <div class="system-icon">
-                <span>SD</span>
-            </div>
-
-            <p class="small-heading" id="welcomeText">
-                SELAMAT DATANG KE
-            </p>
-
-            <h1>SMASID DISCIPLINE</h1>
-
-            <p class="description" id="descriptionText">
-                Platform digital untuk memperkasakan disiplin murid
-                serta menjadikan pengurusan disiplin sekolah
-                lebih sistematik, teratur dan efisien.
-            </p>
-
-        </section>
-
-
-        <section class="account-section">
-
-            <h2 id="accountTitle">Pilih Akaun Anda</h2>
-
-            <p id="accountDescription">
-                Sila pilih jenis akaun untuk meneruskan.
-            </p>
-
-
-            <div class="account-container">
-
-                <!-- AKAUN PENGAWAS -->
-
-                <a href="Pengawas.html" class="account-card">
-
-                    <div class="account-icon">
-                        <span>♙</span>
-                    </div>
-
-                    <h3 id="prefectTitle">PENGAWAS</h3>
-
-                    <p id="prefectDescription">
-                        Akses jadual tugasan dan
-                        penghantaran laporan disiplin.
-                    </p>
-
-                    <span class="access-button" id="prefectButton">
-                        Log Masuk →
-                    </span>
-
-                </a>
-
-
-                <!-- AKAUN GURU / PK HEM -->
-
-                <a href="Guru.html" class="account-card">
-
-                    <div class="account-icon">
-                        <span>♙</span>
-                    </div>
-
-                    <h3 id="teacherTitle">GURU / PK HEM</h3>
-
-                    <p id="teacherDescription">
-                        Akses pengurusan murid,
-                        rekod disiplin dan pengawas.
-                    </p>
-
-                    <span class="access-button" id="teacherButton">
-                        Log Masuk →
-                    </span>
-
-                </a>
-
-            </div>
-
-        </section>
-
+  <div id="app">
+    <main class="loading-screen">
+      <div class="loading-mark">SD</div>
+      <p>Memuatkan SMASID DISCIPLINE...</p>
     </main>
-
-
-    <footer>
-
-        <p>
-            © 2026 SMASID DISCIPLINE
-        </p>
-
-        <p id="footerText">
-            Sistem Pengurusan Disiplin Digital Sekolah
-        </p>
-
-    </footer>
-
-
-    <script src="script.js"></script>
-
+  </div>
 </body>
 </html>
