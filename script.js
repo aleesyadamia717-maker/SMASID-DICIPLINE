@@ -654,7 +654,11 @@ if (action === "toggle-password") {
   button.setAttribute("aria-pressed", String(isHidden));
 }
 else if (action === "home") {
-    if (action === "home") { clearSession(); currentView = "home"; currentSection = "dashboard"; renderHome(); }
+  clearSession();
+  currentView = "home";
+  currentSection = "dashboard";
+  renderHome();
+}
     else if (action === "language") {
       language = language === "ms" ? "en" : "ms";
       localStorage.setItem(LANG_KEY, language);
