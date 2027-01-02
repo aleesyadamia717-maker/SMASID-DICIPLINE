@@ -283,10 +283,27 @@
                 <label for="login-id">${tr("userId")}</label>
                 <input id="login-id" name="userId" type="text" placeholder="${tr("enterId")}" autocomplete="username" required>
               </div>
-              <div class="field">
-                <label for="login-password">${tr("password")}</label>
-                <input id="login-password" name="password" type="password" placeholder="${tr("enterPassword")}" autocomplete="current-password" required>
-              </div>
+           <div class="field">
+  <label for="login-password">${tr("password")}</label>
+  <div class="password-input-wrap">
+    <input
+      id="login-password"
+      name="password"
+      type="password"
+      placeholder="${tr("enterPassword")}"
+      autocomplete="current-password"
+      required
+    >
+    <button
+      class="password-toggle"
+      type="button"
+      data-action="toggle-password"
+      aria-label="Tunjukkan kata laluan"
+      aria-pressed="false"
+      title="Tunjukkan kata laluan"
+    >👁</button>
+  </div>
+</div>
               <button class="btn btn-primary btn-full" type="submit">${tr("login")}</button>
               <p class="form-message" id="login-message" role="alert"></p>
             </form>
@@ -618,7 +635,25 @@ ${offenceOptions()}
     if (!button) return;
     const action = button.dataset.action;
     const user = getSession();
+if (action === "toggle-password") {
+  const passwordInput = document.getElementById("login-password");
 
+  if (!passwordInput) return;
+
+  const isHidden = passwordInput.type === "password";
+  passwordInput.type = isHidden ? "text" : "password";
+
+  button.setAttribute(
+    "aria-label",
+    isHidden ? "Sembunyikan kata laluan" : "Tunjukkan kata laluan"
+  );
+  button.setAttribute(
+    "title",
+    isHidden ? "Sembunyikan kata laluan" : "Tunjukkan kata laluan"
+  );
+  button.setAttribute("aria-pressed", String(isHidden));
+}
+else if (action === "home") {
     if (action === "home") { clearSession(); currentView = "home"; currentSection = "dashboard"; renderHome(); }
     else if (action === "language") {
       language = language === "ms" ? "en" : "ms";
